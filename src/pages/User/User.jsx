@@ -46,7 +46,7 @@ const Users = () => {
     const msg = window.confirm("Yakin ingin menghapus users ini?");
     if (!msg) return;
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/jenis-users/${uuid}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/users/${uuid}`);
       getusers();
     } catch (error) {
       console.log(error);

@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -10,6 +10,8 @@ const Kategori = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const { search } = useOutletContext();
   const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     getProductCategories();
@@ -63,7 +65,9 @@ const Kategori = () => {
     }
   };
 
-  console.log(totalPage);
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/kategori/edit/${uuid}`);
+  };
 
   return (
     <div>
@@ -115,7 +119,9 @@ const Kategori = () => {
                       <img src={category.url} alt="gambar" width={120} />
                     </td>
                     <td>
-                      <button>Edit</button>
+                      <button onClick={() => handleEdit(category.uuid)}>
+                        Edit
+                      </button>
                       <button onClick={() => handleDelete(category.uuid)}>
                         Delete
                       </button>

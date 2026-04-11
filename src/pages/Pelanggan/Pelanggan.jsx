@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
 // const BASE_URL =
 
@@ -8,6 +8,8 @@ const Pelanggan = () => {
   const [pelanggan, setpelanggan] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const { search } = useOutletContext();
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     getpelanggan();
@@ -22,6 +24,10 @@ const Pelanggan = () => {
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/pelanggan/edit/${uuid}`);
   };
 
   const filteredData = pelanggan.filter((pelanggan) => {
@@ -48,9 +54,7 @@ const Pelanggan = () => {
     const msg = window.confirm("Yakin ingin menghapus pelanggan ini?");
     if (!msg) return;
     try {
-      await axios.delete(
-        `${import.meta.env.VITE_API_URL}/jenis-pelanggan/${uuid}`,
-      );
+      await axios.delete(`${import.meta.env.VITE_API_URL}/pelanggan/${uuid}`);
       getpelanggan();
     } catch (error) {
       console.log(error);
@@ -105,7 +109,9 @@ const Pelanggan = () => {
                 <td>{pelanggan.tgl_lahir}</td>
                 <td>{pelanggan.kartu_id}</td>
                 <td>
-                  <button>Edit</button>
+                  <button onClick={() => handleEdit(pelanggan.uuid)}>
+                    Edit
+                  </button>
                   <button onClick={() => handleDelete(pelanggan.uuid)}>
                     Delete
                   </button>
