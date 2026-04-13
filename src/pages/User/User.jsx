@@ -2,6 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { NavLink, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
+import axioxInstance from "../../utils/axiosInstance";
 // const BASE_URL =
 
 const Users = () => {
@@ -15,7 +16,9 @@ const Users = () => {
 
   const getusers = async () => {
     try {
-      const result = await axios.get(`${import.meta.env.VITE_API_URL}/users`);
+      const result = await axioxInstance.get(
+        `${import.meta.env.VITE_API_URL}/users`,
+      );
       setusers(result.data.data);
     } catch (error) {
       console.log(error);
@@ -46,7 +49,9 @@ const Users = () => {
     const msg = window.confirm("Yakin ingin menghapus users ini?");
     if (!msg) return;
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/jenis-users/${uuid}`);
+      await axioxInstance.delete(
+        `${import.meta.env.VITE_API_URL}/users/${uuid}`,
+      );
       getusers();
     } catch (error) {
       console.log(error);
@@ -82,10 +87,10 @@ const Users = () => {
               <th>No</th>
               <th>Username</th>
               <th>Email</th>
-              <th>Pass</th>
               <th>Role</th>
               <th>Status</th>
               <th>Gambar</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -95,7 +100,6 @@ const Users = () => {
                 <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
                 <td>{users.username}</td>
                 <td>{users.email}</td>
-                <td>{users.password}</td>
                 <td>{users.role}</td>
                 <td>{users.status}</td>
                 <td>

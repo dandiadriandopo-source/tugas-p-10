@@ -1,0 +1,190 @@
+.navbar {
+  padding: 20px;
+}
+
+.landing-page {
+  background-color: rgb(242, 242, 242);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  padding: 30px 0;
+  margin: 20px;
+  border-radius: 10px;
+  background-color: #006eff;
+  color: #fff;
+}
+
+.hero-title {
+  margin: 30px;
+}
+
+.hero-image {
+  margin-left: auto;
+  padding-right: 90px;
+}
+
+.hero-title button {
+  background-color: #ffffff;
+  border: 0;
+  margin-top: 20px;
+  padding: 10px 15px;
+  border: 1px solid #fff;
+  color: #006eff;
+  font-weight: 700;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.hero-title button:hover {
+  background-color: #006eff;
+  transition: all 0.3s ease;
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+.hero h1 {
+  margin-right: 50px;
+  margin: 4px 0;
+  font-weight: 900;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.card-wrapper {
+  padding: 10px 30px;
+}
+
+.cards {
+  display: flex;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+}
+
+.cards button {
+  background-color: #006eff;
+  border: 1px solid #006eff;
+  border: 0;
+  margin-top: 10px;
+  padding: 6px 10px;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cards button:hover {
+  background-color: #2b87ff;
+}
+
+.cards button.active {
+  background-color: #fff;
+  border: 1px solid #006eff;
+  color: #006eff;
+}
+
+.card-produk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px 0px;
+}
+
+.card-produk .not-found-item {
+  width: 90vw;
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  justify-content: center;
+  align-content: center;
+}
+
+.card-produk .not-found-item .item {
+  text-align: center;
+}
+
+.card-produk .not-found-item img {
+  width: 100px;
+}
+
+.card-produk .card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.card-produk .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.card-produk .card .icon-no-image {
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  height: 150px;
+  background-color: rgb(232, 232, 232);
+  justify-content: center;
+  align-items: center;
+}
+
+.card-produk .card-desc {
+  height: 120px;
+  padding: 15px;
+}
+
+.card-produk .card-desc small {
+  color: #006eff;
+  margin: 0;
+}
+
+.card-produk .card-desc .btn-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn-card button.beli {
+  background-color: #006eff;
+  border: 1px solid #006eff;
+  padding: 10px 10px;
+  width: 100%;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-card button.beli:hover {
+  background-color: #fff;
+  color: #006eff;
+  transition: all 0.3s ease;
+}
+
+.btn-card button.keranjang:hover {
+  background-color: #006eff;
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.btn-card button.keranjang {
+  background-color: #ffffff;
+  border: 1px solid #006eff;
+  padding: 10px 10px;
+  width: 100%;
+  color: #006eff;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-produk .card-desc h3 {
+  margin: 5px 0px;
+}

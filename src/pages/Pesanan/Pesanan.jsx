@@ -1,13 +1,15 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
+import axioxInstance from "../../utils/axiosInstance";
 // const BASE_URL =
 
 const Pesanan = () => {
   const [pesanan, setpesanan] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const { search } = useOutletContext();
+  const navigate = useNavigate();
 
   useEffect(() => {
     getpesananpesanan();
@@ -15,7 +17,9 @@ const Pesanan = () => {
 
   const getpesananpesanan = async () => {
     try {
-      const result = await axios.get(`${import.meta.env.VITE_API_URL}/pesanan`);
+      const result = await axioxInstance.get(
+        `${import.meta.env.VITE_API_URL}/pesanan`,
+      );
       setpesanan(result.data.data);
     } catch (error) {
       console.log(error);
@@ -46,8 +50,8 @@ const Pesanan = () => {
     const msg = window.confirm("Yakin ingin menghapus pesanan ini?");
     if (!msg) return;
     try {
-      await axios.delete(
-        `${import.meta.env.VITE_API_URL}/jenis-pesanan/${uuid}`,
+      await axioxInstance.delete(
+        `${import.meta.env.VITE_API_URL}/pesanan/${uuid}`,
       );
       getpesananpesanan();
     } catch (error) {
@@ -55,7 +59,9 @@ const Pesanan = () => {
     }
   };
 
-  console.log(totalPage);
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/pesanan/edit/${uuid}`);
+  };
 
   return (
     <div>
@@ -94,10 +100,10 @@ const Pesanan = () => {
                 {/* BUAT NENTUIN NOMOR ITEMNYA PAKE RUMUS INI */}
                 <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
                 <td>{pesanan.tanggal}</td>
-                <td>{pesanan.total}</td>
+                <td>Rp{pesanan.total.toLocaleString("id-ID")}</td>
                 <td>{pesanan.pelanggan.nama}</td>
                 <td>
-                  <button>Edit</button>
+                  <button onClick={() => handleEdit(pesanan.uuid)}>Edit</button>
                   <button onClick={() => handleDelete(pesanan.uuid)}>
                     Delete
                   </button>

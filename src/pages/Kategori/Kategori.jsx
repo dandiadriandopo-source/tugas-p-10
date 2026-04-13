@@ -1,9 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import axioxInstance from "../../utils/axiosInstance";
 
 const Kategori = () => {
   const [categories, setcategories] = useState([]);
@@ -11,24 +12,31 @@ const Kategori = () => {
   const { search } = useOutletContext();
   const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     getProductCategories();
   }, []);
 
-  const getProductCategories = async () => {
-    setLoading(true);
-    try {
-      const result = await axios.get(
-        `${import.meta.env.VITE_API_URL}/jenis-produk`,
-      );
-      setcategories(result.data.data);
-      console.log(categories);
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const getProductCategories = async () => {
+      setLoading(true);
+      // ======================================================================================
+      // 1. cara pertama buat get data pake jwt di axios
+      // ======================================================================================
+      const token = localStorage.getItem("token");
+      console.log(token);
+      try {
+        const result = await axioxInstance.get(
+          `${import.meta.env.VITE_API_URL}/jenis-produk`,
+        );
+        setcategories(result.data.data);
+        console.log(categories);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
   const filteredData = categories.filter((category) => {
     return category.nama?.toLowerCase().includes(search.toLowerCase());
@@ -54,7 +62,7 @@ const Kategori = () => {
     const msg = window.confirm("Yakin ingin menghapus kategori ini?");
     if (!msg) return;
     try {
-      await axios.delete(
+      await axioxInstance.delete(
         `${import.meta.env.VITE_API_URL}/jenis-produk/${uuid}`,
       );
       getProductCategories();
@@ -63,7 +71,9 @@ const Kategori = () => {
     }
   };
 
-  console.log(totalPage);
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/kategori/edit/${uuid}`);
+  };
 
   return (
     <div>
@@ -115,7 +125,9 @@ const Kategori = () => {
                       <img src={category.url} alt="gambar" width={120} />
                     </td>
                     <td>
-                      <button>Edit</button>
+                      <button onClick={() => handleEdit(category.uuid)}>
+                        Edit
+                      </button>
                       <button onClick={() => handleDelete(category.uuid)}>
                         Delete
                       </button>

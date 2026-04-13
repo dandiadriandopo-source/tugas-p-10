@@ -1,23 +1,47 @@
 import axios from "axios";
+import axioxInstance from "../../utils/axiosInstance";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
-import Card from "../../components/Card/Card";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 // const BASE_URL =
 
 const Product = () => {
+  const navigate = useNavigate();
   const [product, setproduct] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const { search } = useOutletContext();
+  const [jenis, setJenis] = useState([]);
 
   useEffect(() => {
     getProductproduct();
+    getCategories();
   }, []);
+
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/produk/edit/${uuid}`);
+  };
 
   const getProductproduct = async () => {
     try {
-      const result = await axios.get(`${import.meta.env.VITE_API_URL}/produk`);
+      const result = await axioxInstance.get(
+        `${import.meta.env.VITE_API_URL}/produk`,
+      );
       setproduct(result.data.data);
-      console.log(product);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const categoriName = (jenis_produk_id) => {
+    const category = jenis.find((j) => j.id === jenis_produk_id);
+    return category ? category.nama : "-";
+  };
+
+  const getCategories = async () => {
+    try {
+      const result = await axioxInstance.get(
+        `${import.meta.env.VITE_API_URL}/jenis-produk`,
+      );
+      setJenis(result.data.data);
     } catch (error) {
       console.log(error);
     }
@@ -47,16 +71,14 @@ const Product = () => {
     const msg = window.confirm("Yakin ingin menghapus product ini?");
     if (!msg) return;
     try {
-      await axios.delete(
-        `${import.meta.env.VITE_API_URL}/jenis-produk/${uuid}`,
+      await axioxInstance.delete(
+        `${import.meta.env.VITE_API_URL}/produk/${uuid}`,
       );
       getProductproduct();
     } catch (error) {
       console.log(error);
     }
   };
-
-  console.log(totalPage);
 
   return (
     <div>
@@ -98,13 +120,14 @@ const Product = () => {
                 <td>{(currentPage - 1) * ITEMS_PER_PAGE + index + 1}</td>
                 <td>{product.nama_barang}</td>
                 <td>{product.stok}</td>
-                <td>{product.harga}</td>
-                <td>{product.jenis_produk_id}</td>
+                <td>Rp{product.harga.toLocaleString("id-ID")}</td>
+                <td>{categoriName(product.jenis_produk_id)}</td>
+                {/* <td>{jenis[product.jenis_produk_id-1].nama}</td> */}
                 <td>
                   <img src={product.url} alt="gambar" width={120} />
                 </td>
                 <td>
-                  <button>Edit</button>
+                  <button onClick={() => handleEdit(product.uuid)}>Edit</button>
                   <button onClick={() => handleDelete(product.uuid)}>
                     Delete
                   </button>

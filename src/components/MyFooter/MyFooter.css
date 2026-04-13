@@ -1,0 +1,10 @@
+.footer-wrapper {
+  background-color: #006eff;
+  padding: 20px 30px;
+  color: #fff;
+  text-align: center;
+}
+
+.footer-wrapper h3 {
+  font-weight: 900;
+}

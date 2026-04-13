@@ -1,0 +1,80 @@
+.navbar-wrapper {
+  display: flex;
+  padding: 5px 30px 5px 30px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.logo-input {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-wrapper .search-wrapper input {
+  width: 200px;
+  margin-left: 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  border: 0px;
+  padding: 5px 5px;
+  background-color: #eeeeee;
+}
+
+.navbar-wrapper .search-wrapper input:focus {
+  outline: 2px solid #4a99ff;
+}
+
+.navbar-wrapper .navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 20px;
+}
+
+.navbar-wrapper .navbar-logo h3 {
+  color: #006eff;
+}
+
+.navbar-wrapper .search-wrapper {
+  align-items: center;
+  display: flex;
+  margin-left: 20px;
+}
+
+.navbar-wrapper .wrapper-nav {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-wrapper .btn-wrapper {
+  margin-left: 50px;
+}
+
+.navbar-wrapper .btn-wrapper button {
+  background-color: #e44646;
+  font-size: 10px;
+  border: 0;
+  padding: 5px 10px;
+  color: #ffffff;
+  border-radius: 5px;
+}
+
+.navbar-wrapper .btn-wrapper button:hover {
+  background-color: #ff0000;
+}
+
+.navbar-wrapper .wrapper-nav ul {
+  display: flex;
+  gap: 20px;
+  list-style-type: none;
+}
+
+.navbar-wrapper .wrapper-nav ul li {
+  color: #006eff;
+}
+
+.navbar-wrapper .wrapper-nav ul li:hover {
+  color: #4495ff;
+}

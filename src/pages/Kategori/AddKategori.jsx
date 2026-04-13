@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axioxInstance from "../../utils/axiosInstance";
 
 const AddKategori = () => {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ const AddKategori = () => {
     setErrors({});
 
     try {
-      await axios.post(
+      await axioxInstance.post(
         `${import.meta.env.VITE_API_URL}/jenis-produk`,
         {
           nama: namaKategori,

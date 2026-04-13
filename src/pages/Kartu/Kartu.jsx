@@ -1,10 +1,11 @@
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink, useOutletContext } from "react-router-dom";
+import { NavLink, useNavigate, useOutletContext } from "react-router-dom";
 import Card from "../../components/Card/Card";
+import axioxInstance from "../../utils/axiosInstance";
 // const BASE_URL =
 
 const Kartu = () => {
+  const navigate = useNavigate();
   const [kartu, setkartu] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const { search } = useOutletContext();
@@ -15,7 +16,9 @@ const Kartu = () => {
 
   const getkartukartu = async () => {
     try {
-      const result = await axios.get(`${import.meta.env.VITE_API_URL}/kartu`);
+      const result = await axioxInstance.get(
+        `${import.meta.env.VITE_API_URL}/kartu`,
+      );
       setkartu(result.data.data);
       console.log(kartu);
     } catch (error) {
@@ -40,14 +43,21 @@ const Kartu = () => {
   );
   // slice(mulai, selesai)
 
+  const handleEdit = (uuid) => {
+    navigate(`/dashboard/kartu/edit/${uuid}`);
+  };
+
   useEffect(() => {
     setCurrentPage(1);
   }, [search]);
+
   const handleDelete = async (uuid) => {
     const msg = window.confirm("Yakin ingin menghapus kartu ini?");
     if (!msg) return;
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/jenis-kartu/${uuid}`);
+      await axioxInstance.delete(
+        `${import.meta.env.VITE_API_URL}/kartu/${uuid}`,
+      );
       getkartukartu();
     } catch (error) {
       console.log(error);
@@ -85,6 +95,7 @@ const Kartu = () => {
               <th>nama</th>
               <th>diskon</th>
               <th>iuran</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -95,7 +106,13 @@ const Kartu = () => {
                 <td>{kartu.kode}</td>
                 <td>{kartu.nama}</td>
                 <td>{kartu.diskon}</td>
-                <td>{kartu.iuran}</td>
+                <td>Rp{kartu.iuran.toLocaleString("id-ID")}</td>
+                <td>
+                  <button onClick={() => handleEdit(kartu.uuid)}>Edit</button>
+                  <button onClick={() => handleDelete(kartu.uuid)}>
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
